@@ -5,13 +5,13 @@
 
 //---------- input pins ----------//
 
-#define HW_START_DEMO  13
+#define HW_START_DEMO  14
 
-#define HW_QUIT  32
+#define HW_QUIT  34
 
-#define HW_DISPENSE_SW_A  14
-#define HW_DISPENSE_SW_B  26
-#define HW_DISPENSE_SW_C  0
+#define HW_DISPENSE_SW_A  33
+#define HW_DISPENSE_SW_B  32
+#define HW_DISPENSE_SW_C  35
 #define HW_DISPENSE_SW_D  0
 
 

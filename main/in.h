@@ -12,6 +12,6 @@ void in_init(void);
 void in_deinit(void);
 
 // add documentation here
-void in_tick(uint8_t START_FINISH);
+void in_tick(bool *START_FINISH);
 
 #endif // IN_H_

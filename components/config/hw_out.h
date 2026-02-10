@@ -5,15 +5,16 @@
 
 //---------- output pins ----------//
 
-#define HW_DISPENSE_M_A     12
-#define HW_DISPENSE_M_B     27
-#define HW_DISPENSE_M_C     0
+#define HW_DISPENSE_M_A     27
+#define HW_DISPENSE_M_B     26
+#define HW_DISPENSE_M_C     25
 #define HW_DISPENSE_M_D     0
 
 #define HW_WATER_PUMP       13
 
-#define HW_ON_OFF           34
-#define HW_PWM_SRVO         35
+#define HW_ON_OFF           14
+#define HW_PWM_SRVO         12
+#define HW_SOLENOID         12
 
 
 #endif // HW_OUT_H_

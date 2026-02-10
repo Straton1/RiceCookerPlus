@@ -2,6 +2,8 @@
 #define OUT_H_
 
 // helper function
+// add documentation here
+void delay(int ms);
 
 // main functions
 
@@ -12,6 +14,6 @@ void out_init(void);
 void out_deinit(void);
 
 // add documentation here
-void out_tick(uint8_t START_FINISH);
+void out_tick(bool *START_FINISH);
 
 #endif // OUT_H_

@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdbool.h>
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -14,7 +15,7 @@
 static const char *TAG = "DEBUG";
 
 // The update period as an integer in ms
-#define PER_MS ((uint32_t)(CONFIG_GAME_TIMER_PERIOD*1000))
+#define PER_MS ((uint32_t)(CONFIG_TIMER_PERIOD*1000))
 #define TIME_OUT 500 // ms
 
 #define CHK_RET(x) ({                                           \
@@ -57,6 +58,8 @@ void app_main(void)
 	pin_input(HW_DISPENSE_SW_A, true);
 	pin_reset(HW_DISPENSE_SW_B);
 	pin_input(HW_DISPENSE_SW_B, true);
+	pin_reset(HW_DISPENSE_SW_C);
+	pin_input(HW_DISPENSE_SW_C, true);
     pin_reset(HW_QUIT);
 	pin_input(HW_QUIT, true);
 
@@ -64,6 +67,8 @@ void app_main(void)
 	pin_output(HW_DISPENSE_M_A, true);
 	pin_reset(HW_DISPENSE_M_B);
 	pin_output(HW_DISPENSE_M_B, true);
+	pin_reset(HW_DISPENSE_M_C);
+	pin_output(HW_DISPENSE_M_C, true);
 	pin_reset(HW_WATER_PUMP);
 	pin_output(HW_WATER_PUMP, true);
     pin_reset(HW_ON_OFF);
@@ -90,16 +95,21 @@ void app_main(void)
 
 	// Main game loop
 	uint64_t t1, t2, tmax = 0; // For hardware timer values
-    uint8_t START_FINISH = true;
-	while (pin_get_level(HW_QUIT)) // while MENU button not pressed
+    bool START_FINISH = true;
+	while (!pin_get_level(HW_QUIT)) // while MENU button not pressed
 	{
-		while (!interrupt_flag) ;
+		while (!interrupt_flag)
+		{
+			vTaskDelay(1);
+		}
 		t1 = esp_timer_get_time();
 		interrupt_flag = false;
 		isr_handled_count++;
 
-		in_tick(START_FINISH);
-		out_tick(START_FINISH);
+		in_tick(&START_FINISH);
+		ESP_LOGE(TAG, "after in tick");
+		out_tick(&START_FINISH);
+		ESP_LOGE(TAG, "after out tick");
         
 		t2 = esp_timer_get_time() - t1;
 		if (t2 > tmax) tmax = t2;
